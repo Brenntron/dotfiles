@@ -64,6 +64,7 @@
     "font-symbols-only-nerd-font",
     "gpg-suite",
     "grandperspective",            # Disk usage visualizer
+    "kitty",                       # terminal emulatore
     "obsidian",
   ]
   formulae=[
@@ -179,6 +180,7 @@
     "coreutils",
     "direnv",                   # ENV loading and unloading by dir.
     "eza",                      # ls replacement
+    "kitty",                    # terminal emulatore
     "fanficfare",               # ebook downloader
     "fastfetch",
     "fd",                       # fd-find
@@ -243,18 +245,6 @@
   ]
 [packages.linuxbrew.homelab_member]
   formulae=["ffmpeg", "iperf", "nmap", "tailspin"]
-[packages.python]
-  to_remove=[]
-[packages.python.common]
-  packages=[]
-[packages.python.dev_computer]
-  packages=[]
-[packages.python.homelab_member]
-  packages=[]
-[package.ruby]
-  to_remove=[]
-[packages.ruby.common]
-  packages=[]
 [packages.snap]
 [packages.snap.common]
   packages=["snap-store"]
