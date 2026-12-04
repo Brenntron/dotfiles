@@ -107,7 +107,7 @@ blocks:
         options:
           cache_duration: none
         style: plain
-        template: "   {{ .Full }}"
+        template: "   {{ .Full }}"
       - type: rust
         foreground: p:red
         options:
