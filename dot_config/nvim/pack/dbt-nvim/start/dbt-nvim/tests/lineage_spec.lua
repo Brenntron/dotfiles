@@ -49,10 +49,10 @@ describe("dbt-nvim.lineage", function()
     package.loaded["dbt-nvim.util"] = nil
   end)
 
-  it("builds `dbt-lineage view <model> --project-dir <root>`", function()
+  it("builds `dbt-lineage -i <model> -p <root>`", function()
     local lineage = load_lineage(true)
     assert.same(
-      { "dbt-lineage", "view", "stg_orders", "--project-dir", "/proj" },
+      { "dbt-lineage", "-i", "stg_orders", "-p", "/proj" },
       lineage.build_command("stg_orders", "/proj")
     )
   end)
@@ -67,7 +67,7 @@ describe("dbt-nvim.lineage", function()
     -- get_project_root resolves symlinks (macOS /var -> /private/var), so compare
     -- against the resolved root the launcher actually used, not the raw tempname.
     local used_root = calls[1].opts.cwd
-    assert.same({ "dbt-lineage", "view", "stg_orders", "--project-dir", used_root }, calls[1].cmd)
+    assert.same({ "dbt-lineage", "-i", "stg_orders", "-p", used_root }, calls[1].cmd)
     assert.is_true(calls[1].opts.interactive)
     assert.matches("stg_orders", root .. "/models/staging/stg_orders.sql")
   end)

@@ -3,20 +3,19 @@ local terminal = require("dbt-nvim.terminal")
 
 local M = {}
 
--- Build the `dbt-lineage view` command for a model within a project root.
+-- Build the `dbt-lineage -i` command for a model within a project root.
 -- Exposed for testing.
 function M.build_command(model_name, root)
-  return { "dbt-lineage", "view", model_name, "--project-dir", root }
+  return { "dbt-lineage", "-i", model_name, "-p", root }
 end
 
 -- Launch the dbt-lineage TUI for the model under cursor in the floating host.
--- The TUI is interactive and inherits $NVIM, enabling the open-in-parent
--- callback (see the dbt-lineage `e` binding).
+-- The TUI is interactive and inherits $NVIM.
 function M.open()
   if vim.fn.executable("dbt-lineage") == 0 then
     util.notify(
       "WARN",
-      "dbt-lineage not found on PATH. Install it: uv tool install /path/to/dbt-lineage --with graphviz"
+      "dbt-lineage not found on PATH. Install it: brew install sipemu/tap/dbt-lineage"
     )
     return false
   end
