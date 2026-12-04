@@ -133,15 +133,15 @@ vim.api.nvim_create_autocmd("TermOpen", {
 })
 
 -- Highlight raw ANSI termcodes for use as a scrollback pager.
-vim.api.nvim_create_user_command('TermH1', function()
+vim.api.nvim_create_user_command("TermH1", function()
   vim.api.nvim_open_term(0, {})
-end, { desc = 'Highlights ANSI termcodes in curbuf' })
+end, { desc = "Highlights ANSI termcodes in curbuf" })
 
 -- Buffer-local setup for dbt models (sql.jinja). Lives here instead of
 -- after/ftplugin/ because dotted filetypes source per-component ftplugins
 -- (sql.lua, jinja.lua) — a file named sql.jinja.lua is never sourced.
 vim.api.nvim_create_autocmd("FileType", {
-  group = augroup("dbt_ftplugin"),
+  group = augroup("dbt"),
   pattern = "sql.jinja",
   callback = function(event)
     if vim.g.vscode then
@@ -179,6 +179,23 @@ vim.api.nvim_create_autocmd("FileType", {
       { "<leader>dn", "<cmd>DbtSnapshot<cr>", desc = "Snapshot", buffer = event.buf },
       { "<leader>dm", "<cmd>DbtLogsTail<cr>", desc = "Logs (tail)", buffer = event.buf },
     }, { mode = "n" })
+  end,
+})
+
+-- Markdown Specific keymaps
+vim.api.nvim_create_autocmd("FileType", {
+  group = augroup("markdown"),
+  pattern = "markdown",
+  callback = function(_)
+    local wk = require("which-key")
+
+    wk.add({ {
+      "<leader>ca",
+      function()
+        require("md-table-align").align_table()
+      end,
+      desc = "Align a table",
+    } })
   end,
 })
 
