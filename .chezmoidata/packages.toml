@@ -180,7 +180,6 @@
     "coreutils",
     "direnv",                   # ENV loading and unloading by dir.
     "eza",                      # ls replacement
-    "kitty",                    # terminal emulatore
     "fanficfare",               # ebook downloader
     "fastfetch",
     "fd",                       # fd-find
@@ -233,6 +232,9 @@
     "yazi",                     # File Manager
     "zoxide",                   # A faster way to navigate your filesystem
     "zsh-autocomplete",
+  ]
+  casks=[
+    "kitty", # terminal emulator
   ]
 [packages.linuxbrew.dev_computer]
   formulae=[
