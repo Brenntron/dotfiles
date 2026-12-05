@@ -8,6 +8,7 @@
     "aptitude",
     "build-essential",
     "curl",
+    "eza",                # ls replacement
     "file",
     "fort77",
     "gcc-multilib",
@@ -25,7 +26,7 @@
     "p7zip-full",
     "procps",
     "qemu-system",
-    "qutebrowser",         # keyboard-focused browser
+    "qutebrowser",        # keyboard-focused browser
     "snapd",
     "sudo",
     "tzdata",
@@ -33,7 +34,7 @@
     "unzip",
     "vulkan-tools",
     "wget",
-    "xclip",               # clipboard utility
+    "xclip",              # clipboard utility
     "xorg-dev",
     "zsh",
   ]
@@ -179,7 +180,6 @@
     "bottom",                   # Process/system monitor for the terminal.
     "coreutils",
     "direnv",                   # ENV loading and unloading by dir.
-    "eza",                      # ls replacement
     "fanficfare",               # ebook downloader
     "fastfetch",
     "fd",                       # fd-find
