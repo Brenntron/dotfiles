@@ -44,18 +44,15 @@
   packages=["iperf"]
 [packages.asdf]
   plugins=[
-    "bun",
-    "elixir",
+    "dotnet-core",
     "erlang",
     "gleam",
     "golang",
-    "lua",
     "nodejs",
     "python",
     "rebar",
     "ruby",
     "rust",
-    "v",
     "zig",
   ]
 [packages.homebrew]

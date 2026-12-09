@@ -2,7 +2,6 @@
 
 -- devcontainer
 require("devcontainer-cli").setup({
-  -- only the most useful options shown; see full config below
   interactive = false,
   toplevel = true,
   remove_existing_container = true,
@@ -57,10 +56,10 @@ snippets.setup({
 -- ts-comments (context-aware commenting)
 require("ts-comments").setup()
 
+-- Undotree
+require("undotree").setup()
+
 -- Yanky (improved yank/put)
 require("yanky").setup({
   highlight = { timer = 200 },
 })
-
--- Undotree
-require("undotree").setup()
