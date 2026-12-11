@@ -54,6 +54,7 @@ bindkey -M menuselect '^xn' accept-and-infer-next-history  # Next
 bindkey -M menuselect '^xu' undo                           # Undo
 
 # zsh completions config
+fpath=("${HOME}/.local/share/zsh/completions" $fpath)
 autoload -U compinit
 if [[ ~/.zcompdump -nt ~/.zcompdump.timestamp ]] || [[ ! -f ~/.zcompdump.timestamp ]]; then
   compinit
@@ -188,6 +189,7 @@ fi
 
 # vivid/colorls setup
 export LS_COLORS="$(vivid generate catppuccin-macchiato)"
+export EZA_COLORS="${LS_COLORS}"
 
 # Set mistake corrector if installed
 if brew list thefuck &>/dev/null; then
