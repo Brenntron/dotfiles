@@ -170,6 +170,7 @@ vim.api.nvim_create_autocmd("FileType", {
       { "<leader>du", "<cmd>DbtListUpstreamModels<cr>", desc = "Upstream models", buffer = event.buf },
       { "<leader>ds", "<cmd>DbtListDownstreamModels<cr>", desc = "Downstream models", buffer = event.buf },
       { "<leader>dC", "<cmd>DbtCompiledPreview<cr>", desc = "Compiled SQL preview", buffer = event.buf },
+      { "<leader>dv", "<cmd>DbtPreviewRows<cr>", desc = "Preview rows (10)", buffer = event.buf },
       { "<leader>dl", "<cmd>DbtLineage<cr>", desc = "Lineage graph", buffer = event.buf },
       { "<leader>de", "<cmd>DbtRerunLast<cr>", desc = "Re-run last command", buffer = event.buf },
       { "<leader>df", "<cmd>DbtRunDefer<cr>", desc = "Run (defer to prod)", buffer = event.buf },

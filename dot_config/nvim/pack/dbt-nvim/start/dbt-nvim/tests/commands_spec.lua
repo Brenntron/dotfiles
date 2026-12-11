@@ -5,7 +5,12 @@ local function fresh(model_name)
   package.loaded["dbt-nvim.util"] = nil
   package.loaded["dbt-nvim.terminal"] = nil
   package.loaded["dbt-nvim"] = nil
-  package.loaded["snacks"] = { pick = function() end }
+  local picker_calls = {}
+  package.loaded["snacks"] = {
+    picker = function(opts)
+      table.insert(picker_calls, opts)
+    end,
+  }
 
   local calls = {}
   package.loaded["dbt-nvim.terminal"] = {
@@ -22,7 +27,7 @@ local function fresh(model_name)
   D.get_model_name = function()
     return model_name
   end
-  return D, calls
+  return D, calls, picker_calls
 end
 
 local function write(path, content)
@@ -77,6 +82,45 @@ describe("dbt-nvim command routing", function()
     D.run()
     D.model_yaml()
     assert.equals(0, #calls)
+  end)
+
+  it("shows downstream models with Snacks.picker and opens the selected model", function()
+    local D, _, picker_calls = fresh("stg_orders")
+    local file = "models/marts/fct_orders.sql"
+    local previous_popen = io.popen
+    local previous_cmd = vim.cmd
+    local opened
+    io.popen = function()
+      local lines = {
+        vim.fn.json_encode({
+          unique_id = "model.project.fct_orders",
+          original_file_path = file,
+        }),
+      }
+      local index = 0
+      return {
+        lines = function()
+          return function()
+            index = index + 1
+            return lines[index]
+          end
+        end,
+        close = function() end,
+      }
+    end
+    vim.cmd = function(command)
+      opened = command
+    end
+
+    D.list_downstream_models()
+
+    io.popen = previous_popen
+    assert.equals(1, #picker_calls)
+    assert.equals("Downstream Models", picker_calls[1].title)
+    assert.same({ text = "model.project.fct_orders", file = file }, picker_calls[1].items[1])
+    picker_calls[1].confirm({}, picker_calls[1].items[1])
+    vim.cmd = previous_cmd
+    assert.equals("edit " .. vim.fn.fnameescape(file), opened)
   end)
 
   describe("DbtRunDefer", function()

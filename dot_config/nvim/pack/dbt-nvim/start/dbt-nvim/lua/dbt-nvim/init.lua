@@ -30,6 +30,9 @@ D.setup = function()
   vim.api.nvim_create_user_command("DbtCompiledPreview", function()
     require("dbt-nvim.compiled").preview()
   end, {})
+  vim.api.nvim_create_user_command("DbtPreviewRows", function()
+    D.preview_rows()
+  end, {})
   vim.api.nvim_create_user_command("DbtLineage", function()
     require("dbt-nvim.lineage").open()
   end, {})
@@ -360,6 +363,30 @@ D.compile = function()
   D._run_dbt("compile")
 end
 
+D.preview_rows = function()
+  local root = util.get_project_root()
+  if not root then
+    notify("WARN", "Not inside a dbt project (missing dbt_project.yml).")
+    return false
+  end
+
+  local model_name = D.get_model_name()
+  if not model_name then
+    notify("WARN", "Current buffer is not a dbt model (.sql) file.")
+    return false
+  end
+
+  local preview = require("dbt-nvim.preview")
+  preview.run(root, model_name, function(result, err)
+    if not result then
+      notify("ERROR", "dbt show failed: " .. (err or "unknown error"))
+      return
+    end
+    preview.open_drawer(preview.render(result), model_name)
+  end)
+  return true
+end
+
 -- Prod-manifest path for `--defer --state`. Set via `vim.g.dbt_defer_state_path`
 -- (documented module-level config var); falls back to a one-time
 -- vim.ui.input prompt when unset (Open Questions: exact source deferred to
@@ -506,13 +533,13 @@ local function populate_picker(entries, path_map, title)
     })
   end
 
-  snacks.pick({
+  snacks.picker({
     title = title,
     items = items,
     format = function(item)
       return item.text
     end,
-    confirm = function(item)
+    confirm = function(_, item)
       if item.file then
         vim.cmd("edit " .. vim.fn.fnameescape(item.file))
       else
