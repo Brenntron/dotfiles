@@ -27,10 +27,10 @@ map("n", "<M-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease Window Wi
 map("n", "<M-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase Window Width" })
 
 -- Buffers
-map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
-map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
-map("n", "[b", "<cmd>BufferLineMovePrev<cr>", { desc = "Prev Buffer" })
-map("n", "]b", "<cmd>BufferLineMoveNext<cr>", { desc = "Next Buffer" })
+map("n", "<S-h>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Prev Buffer" })
+map("n", "<S-l>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next Buffer" })
+map("n", "[b", "<cmd>BufferLineCyclePrev<cr>", { desc = "Prev Buffer" })
+map("n", "]b", "<cmd>BufferLineCycleNext<cr>", { desc = "Next Buffer" })
 
 -- Clear search
 map({ "i", "n" }, "<esc>", "<cmd>noh<cr><esc>", { desc = "Escape and Clear hlsearch" })
@@ -349,7 +349,9 @@ wk.add({
 wk.add({
   { "<leader><tab>", group = "Tabs" },
   { "<leader><tab><tab>", "<cmd>tabnew<cr>", desc = "New Tab" },
-  { "<leader><tab>d", "<cmd>tabclose<cr>", desc = "Close Tab" },
-  { "<leader><tab>]", "<cmd>tabnext<cr>", desc = "Next Tab" },
-  { "<leader><tab>[", "<cmd>tabprevious<cr>", desc = "Prev Tab" },
+  { "<leader><tab>d", function() Snacks.bufdelete() end, desc = "Close Tab" },
+  { "<leader><tab>]", "<cmd>BufferLineCycleNext<cr>", desc = "Next Tab" },
+  { "<leader><tab>[", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev Tab" },
+  { "<leader><tab>h", "<cmd>BufferLineMovePrev<cr>", desc = "Move Tab Left" },
+  { "<leader><tab>l", "<cmd>BufferLineMoveNext<cr>", desc = "Move Tab Right" },
 }, { mode = "n" })
