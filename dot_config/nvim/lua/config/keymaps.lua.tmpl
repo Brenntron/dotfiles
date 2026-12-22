@@ -14,7 +14,7 @@ map("i", "<A-k>", "<esc><cmd>m .-2<cr>==gi", { desc = "Move Up" })
 map("v", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "Move Down" })
 map("v", "<A-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move Up" })
 
--- Window navigation
+-- Window navigation (overrides |CTRL-L-default| in 0.13: nohlsearch, multicursor clear, redraw)
 map("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window", remap = true })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
@@ -80,13 +80,14 @@ map({ "x", "o" }, "ia", function() require("nvim-treesitter-textobjects.select")
 local ts_move = require("nvim-treesitter-textobjects.move")
 map({ "n", "x", "o" }, "]f", function() ts_move.goto_next_start("@function.outer", "textobjects") end, { desc = "Next function start" })
 map({ "n", "x", "o" }, "]F", function() ts_move.goto_next_end("@function.outer", "textobjects") end, { desc = "Next function end" })
-map({ "n", "x", "o" }, "]c", function() ts_move.goto_next_start("@class.outer", "textobjects") end, { desc = "Next class start" })
-map({ "n", "x", "o" }, "]C", function() ts_move.goto_next_end("@class.outer", "textobjects") end, { desc = "Next class end" })
+-- Class jumps use ]o/]O (not ]c/]C — multicursor; not ]n/]N — 0.13 visual TS selection)
+map({ "n", "x", "o" }, "]o", function() ts_move.goto_next_start("@class.outer", "textobjects") end, { desc = "Next class start" })
+map({ "n", "x", "o" }, "]O", function() ts_move.goto_next_end("@class.outer", "textobjects") end, { desc = "Next class end" })
 map({ "n", "x", "o" }, "]a", function() ts_move.goto_next_start("@parameter.inner", "textobjects") end, { desc = "Next parameter" })
 map({ "n", "x", "o" }, "[f", function() ts_move.goto_previous_start("@function.outer", "textobjects") end, { desc = "Prev function start" })
 map({ "n", "x", "o" }, "[F", function() ts_move.goto_previous_end("@function.outer", "textobjects") end, { desc = "Prev function end" })
-map({ "n", "x", "o" }, "[c", function() ts_move.goto_previous_start("@class.outer", "textobjects") end, { desc = "Prev class start" })
-map({ "n", "x", "o" }, "[C", function() ts_move.goto_previous_end("@class.outer", "textobjects") end, { desc = "Prev class end" })
+map({ "n", "x", "o" }, "[o", function() ts_move.goto_previous_start("@class.outer", "textobjects") end, { desc = "Prev class start" })
+map({ "n", "x", "o" }, "[O", function() ts_move.goto_previous_end("@class.outer", "textobjects") end, { desc = "Prev class end" })
 map({ "n", "x", "o" }, "[a", function() ts_move.goto_previous_start("@parameter.inner", "textobjects") end, { desc = "Prev parameter" })
 
 -- Treesitter textobjects (swap)
@@ -306,7 +307,7 @@ wk.add({
 
 -- Replace
 wk.add({
-  { "<leader>r", group = "Replace" },
+  { "<leader>r", icon = "󰛔 ", group = "Replace" },
   { "<leader>ro", function() require('grug-far').open({ transient = true }) end, desc = "Open Grug Far" },
   { "<leader>rw", function() require('grug-far').open({ prefills = { search = vim.fn.expand('<cword>') }, transient = true }) end, desc = "Search word" },
   { "<leader>rs", function() require('grug-far').with_visual_selection({ transient = true }) end, desc = "Search visual selection" },
@@ -326,6 +327,13 @@ wk.add({
   end, desc = "Toggle Inlay Hints" },
   { "<leader>uL", function() vim.wo.relativenumber = not vim.wo.relativenumber end, desc = "Toggle Relative Numbers" },
   { "<leader>ul", function() vim.wo.number = not vim.wo.number end, desc = "Toggle Line Numbers" },
+  {
+    "<leader>um",
+    function()
+      vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+    end,
+    desc = "Clear Multicursors",
+  },
   { "<leader>us", function() vim.wo.spell = not vim.wo.spell end, desc = "Toggle Spelling" },
   { "<leader>uT", function()
     if vim.b.ts_highlight then
