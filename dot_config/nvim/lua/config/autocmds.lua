@@ -144,10 +144,6 @@ vim.api.nvim_create_autocmd("FileType", {
   group = augroup("dbt"),
   pattern = "sql.jinja",
   callback = function(event)
-    if vim.g.vscode then
-      return
-    end
-
     vim.bo[event.buf].commentstring = "{# %s #}"
 
     -- dbt-language-server is enabled at startup in lua/plugins/lsp.lua, not

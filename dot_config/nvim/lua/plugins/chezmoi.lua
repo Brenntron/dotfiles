@@ -26,40 +26,6 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
   end,
 })
 
--- Chezmoi file picker via Snacks
-local function pick_chezmoi()
-  local results = require("chezmoi.commands").list({
-    args = {
-      "--path-style",
-      "absolute",
-      "--include",
-      "files",
-      "--exclude",
-      "externals",
-    },
-  })
-  local items = {}
-  for _, czFile in ipairs(results) do
-    table.insert(items, {
-      text = czFile,
-      file = czFile,
-    })
-  end
-  Snacks.picker.pick({
-    items = items,
-    confirm = function(picker, item)
-      picker:close()
-      require("chezmoi.commands").edit({
-        targets = { item.text },
-        args = { "--watch" },
-      })
-    end,
-  })
-end
-
--- Keymap is in config/keymaps.lua
-_G.pick_chezmoi = pick_chezmoi
-
 -- Mini.icons for chezmoi files
 require("mini.icons").setup({
   file = {

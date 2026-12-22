@@ -210,7 +210,6 @@ wk.add({
   { "<leader>f", group = "File" },
   { "<leader>fn", "<cmd>enew<cr>", desc = "New File" },
   { "<leader>ff", function() Snacks.picker.files() end, desc = "Find Files" },
-  { "<leader>fc", function() Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')}) end, desc = "Find Config Files" },
   { "<leader>fr", function() Snacks.picker.recent() end, desc = "Recent Files" },
   { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Buffers" },
   { "<leader><leader>", function() Snacks.picker.files() end, desc = "Find Files" },
@@ -227,7 +226,7 @@ wk.add({
   { "<leader>gf", function() Snacks.picker.git_log_file() end, desc = "Git File History" },
 }, { mode = "n" })
 
-  -- LSP
+-- LSP
 wk.add({
   { "gd", function() Snacks.picker.lsp_definitions() end, desc = "Goto Definition" },
   { "gD", function() Snacks.picker.lsp_declarations() end, desc = "Goto Declaration" },
@@ -237,6 +236,20 @@ wk.add({
   { "gai", function() Snacks.picker.lsp_incoming_calls() end, desc = "C[a]lls Incoming" },
   { "gao", function() Snacks.picker.lsp_outgoing_calls() end, desc = "C[a]lls Outgoing" },
 }, { mode = "n" })
+
+-- Neovim
+wk.add({
+  { "<leader>n", group = "Neovim", icon = " " },
+  {
+    "<leader>nc",
+    function()
+      require("chezmoi.pick").snacks({
+        targets = vim.fn.stdpath("config"),
+      })
+    end,
+    desc = "Find Chezmoi Managed Config Files",
+  },
+})
 
 -- Obsidian
 wk.add({
@@ -260,7 +273,7 @@ wk.add({
 
 -- Yanky
 wk.add({
-  { "<leader>p", function() Snacks.picker.yanky() end, desc = "Open Yank History" },
+  { "<leader>y", function() Snacks.picker.yanky() end, desc = "Open Yank History" },
 }, { mode = { "n", "x" } })
 
 -- Session
@@ -276,7 +289,7 @@ wk.add({
 -- Search
 wk.add({
   { "<leader>s", group = "Search" },
-  { "<leader>sc", pick_chezmoi, desc = "Search Chezmoi" },
+  { "<leader>sc", function() require("chezmoi.pick").snacks() end, desc = "Search Chezmoi" },
   { "<leader>sd", function() Snacks.picker.diagnostics() end, desc = "Search Diagnostics" },
   { "<leader>sg", function() Snacks.picker.grep() end, desc = "Grep" },
   { "<leader>sh", function() Snacks.picker.help() end, desc = "Search Help" },
